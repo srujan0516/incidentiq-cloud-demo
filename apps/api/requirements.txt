@@ -1,0 +1,37 @@
+# =============================================================================
+# IncidentIQ API — Production Dependencies
+# =============================================================================
+# Phase 1: Foundation only.
+# Additional dependencies (sentence-transformers, drain3, etc.) added in later phases.
+# =============================================================================
+
+# --- Web Framework ---
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17        # Form data parsing
+
+# --- Data Validation ---
+pydantic==2.10.3
+pydantic-settings==2.7.0        # Settings from environment variables
+
+# --- Database ---
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10         # PostgreSQL sync driver
+asyncpg==0.30.0                 # PostgreSQL async driver
+greenlet>=3.1.0                 # Required for SQLAlchemy async engine
+pgvector>=0.3.0                 # pgvector PostgreSQL extension support
+
+# --- Authentication ---
+python-jose[cryptography]==3.3.0  # JWT encoding/decoding
+pyjwt>=2.8.0                      # PyJWT for security.py
+passlib[bcrypt]==1.7.4            # Password hashing
+bcrypt>=4.0.1                     # Explicit bcrypt support
+
+# --- HTTP Client ---
+httpx==0.28.1                   # Async HTTP client (API calls to Ollama, etc.)
+
+# --- Utilities ---
+python-dateutil==2.9.0          # Date parsing
+pytz==2024.2                    # Timezone handling
+email-validator>=2.0.0          # Email format validation
