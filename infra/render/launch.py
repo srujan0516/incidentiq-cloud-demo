@@ -37,6 +37,8 @@ def configure():
     )
     async_url = url.set(drivername="postgresql+asyncpg", query={"ssl": "verify-full"})
     os.environ.update(
+        # asyncpg loads this path from the environment in verify-full mode.
+        PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt",
         DATABASE_URL=sync.render_as_string(hide_password=False),
         DATABASE_ASYNC_URL=async_url.render_as_string(hide_password=False),
         ENVIRONMENT="production",
